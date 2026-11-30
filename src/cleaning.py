@@ -1,6 +1,7 @@
 import re
 import pandas as pd
 
+
 COLUMN_MAPPING = {
     "id": "medicine_id",
     "name": "name",
@@ -380,6 +381,36 @@ MASS_TO_MG = {
 }
 
 
+def infer_delivery_form(name):
+
+    if pd.isna(name):
+        return "unspecified"
+
+    text = str(name).lower().strip()
+
+  
+    if not re.search(r"\bnasal\b", text):
+        return "unspecified"
+
+    has_spray = bool(
+        re.search(r"\bsprays?\b", text)
+    )
+
+    has_drop = bool(
+        re.search(r"\bdrops?\b", text)
+    )
+
+    if has_spray and has_drop:
+        return "nasal_ambiguous"
+
+    if has_spray:
+        return "nasal_spray"
+
+    if has_drop:
+        return "nasal_drop"
+
+    return "unspecified"
+
 def normalize_strength_record(row):
     
     result = {
@@ -458,12 +489,7 @@ MODIFIER_LABELS = {
 
 
 def extract_formulation(pack_size):
-    """
-    Extract dosage form and formulation modifier
-    from the original pack-size description.
-
-    Unknown or ambiguous descriptions are preserved.
-    """
+    
     if pd.isna(pack_size):
         return {
             "dosage_form_normalized": "unknown",
@@ -506,5 +532,4 @@ def extract_formulation(pack_size):
         "formulation_detail": detail,
         "formulation_status": status,
     }
-
 

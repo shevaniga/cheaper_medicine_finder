@@ -3,7 +3,10 @@ import json
 import pandas as pd
 import numpy as np
 
-from cleaning import canonicalize_ingredient
+from .cleaning import (
+    canonicalize_ingredient,
+    infer_delivery_form
+)
 
 
 MASS_TO_MG = {
@@ -157,6 +160,13 @@ def create_matching_groups(df):
     result["_pack_unit"] = (
         result["pack_unit"].apply(_normalise_text)
     )
+    result["delivery_form"] = (
+        result["name"].apply(infer_delivery_form)
+    )
+
+    result["_delivery_form"] = (
+        result["delivery_form"].apply(_normalise_text)
+    )
 
    
     def make_match_key(row):
@@ -170,12 +180,15 @@ def create_matching_groups(df):
 
         if _missing(row["_detail"]):
             return None
+        if row["_delivery_form"] == "nasal_ambiguous":
+            return None
 
         data = [
             row["ingredient_identity_key"],
             row["_form"],
             row["_modifier"],
-            row["_detail"]
+            row["_detail"],
+            row["_delivery_form"]
         ]
 
         return json.dumps(
