@@ -200,3 +200,41 @@ Price per unit is compared only within matching medicine groups with compatible 
 
 ### Output
 `data/processed/medicines_phase4.parquet`
+
+
+## Phase 5 - Validation
+
+**## Validation Results**
+
+- Reviewed 100 matched medicine pairs.
+- Correct matches: 89.
+- Incorrect matches: 5.
+- Unsure matches: 6.
+- Reviewed 50 unmatched medicine records.
+- Confirmed no-match cases: 38.
+- Unsure cases: 10.
+- Potential missed matches: 2.
+
+**## Matching Performance**
+
+- Precision: 94.68%.
+- Precision calculation: 89 / (89 + 5) * 100.
+- Unsure matches were excluded from the precision calculation.
+- The validation results provide an initial estimate of matching reliability.
+
+**## Important Findings**
+
+- The matching system achieved 94.68% precision on the reviewed matched pairs.
+- Some incorrect matches remain and represent areas for future improvement.
+- Some unmatched records may have potential matches.
+- Composition-based matching and price comparison require careful validation.
+- A matching result is informational and does not establish medical equivalence.
+- Patients should consult a qualified doctor or pharmacist before considering medicine substitutions.
+
+**## Phase 5 Completion**
+
+- Completed matched-pair validation.
+- Completed unmatched-record validation.
+- Calculated matching precision.
+- Documented validation findings and limitations.
+- Accepted the current validation baseline for proceeding to Phase 6.
