@@ -204,7 +204,7 @@ Price per unit is compared only within matching medicine groups with compatible 
 
 ## Phase 5 - Validation
 
-**## Validation Results**
+## Validation Results
 
 - Reviewed 100 matched medicine pairs.
 - Correct matches: 89.
@@ -215,14 +215,14 @@ Price per unit is compared only within matching medicine groups with compatible 
 - Unsure cases: 10.
 - Potential missed matches: 2.
 
-**## Matching Performance**
+## Matching Performance
 
 - Precision: 94.68%.
 - Precision calculation: 89 / (89 + 5) * 100.
 - Unsure matches were excluded from the precision calculation.
 - The validation results provide an initial estimate of matching reliability.
 
-**## Important Findings**
+## Important Findings
 
 - The matching system achieved 94.68% precision on the reviewed matched pairs.
 - Some incorrect matches remain and represent areas for future improvement.
@@ -231,10 +231,62 @@ Price per unit is compared only within matching medicine groups with compatible 
 - A matching result is informational and does not establish medical equivalence.
 - Patients should consult a qualified doctor or pharmacist before considering medicine substitutions.
 
-**## Phase 5 Completion**
+## Phase 5 Completion
 
 - Completed matched-pair validation.
 - Completed unmatched-record validation.
 - Calculated matching precision.
 - Documented validation findings and limitations.
 - Accepted the current validation baseline for proceeding to Phase 6.
+
+## Phase 6 Completion
+
+- Completed exploratory data analysis of the processed medicine dataset.
+- Analysed price eligibility, missing values, matching groups, dosage forms, formulations, pack units and manufacturer statistics.
+- Created eight Python-generated CSV exports for Power BI.
+- Imported all eight datasets into Power BI.
+- Created the disconnected `MedicineSelector` calculated table.
+- Created DAX measures for selected-medicine details, potential savings and matching alternatives.
+- Implemented visual-level filtering using `Show Matching Alternatives`.
+- Synchronised the medicine selector across user-facing report pages.
+- Created seven Power BI report pages covering medicine search, savings analysis, price comparison, medicine details, admin overview, data quality and manufacturer analysis.
+- Added interactive visualisations, KPI cards, comparison tables and manufacturer-level analysis.
+- Documented analytical limitations, data quality issues and medicine-substitution safety considerations.
+- Preserved the original project roadmap by integrating Power BI into Phase 6 without replacing the planned Streamlit application.
+
+## Important Findings
+
+- The processed dataset contains 253,973 medicine records.
+- 242,378 records are price-eligible, while 11,595 are price-ineligible.
+- Four records have missing prices.
+- 25 records have missing price-per-unit values.
+- 4,038 records have missing price-group keys.
+- The Power BI summary reports 16,020 distinct valid price groups, while an earlier Python analysis reported 15,250 eligible groups. This discrepancy requires reconciliation before reporting a single final count.
+
+## Phase 7 Completion
+
+- Created `app.py` using Streamlit.
+- Integrated the Phase 4 processed dataset, `medicines_phase4.parquet`.
+- Implemented cached dataset loading using `@st.cache_data`.
+- Added exact, partial and fuzzy medicine-name searching using RapidFuzz.
+- Implemented medicine selection labels using medicine name, manufacturer and medicine ID.
+- Added a selected-medicine details section displaying composition, dosage form, formulation, pack information and price.
+- Integrated existing price-per-unit and potential savings calculations.
+- Implemented price comparisons using `price_group_key`.
+- Filtered comparison records based on price eligibility, discontinuation status and price-per-unit availability.
+- Excluded the selected medicine from its comparison results.
+- Sorted comparison records by price per unit and listed price.
+- Added a comparison table and price visualisation.
+- Included an informational disclaimer about medical substitution and estimated savings.
+- Preserved the existing Phase 4 processing and matching architecture.
+
+## Important Findings
+
+- Dolo 650 (Medicine ID: 58235) displayed a listed price of ₹34.27 for 15 tablets.
+- Its calculated price per tablet was approximately ₹2.28.
+- Estimated potential savings were ₹29.31 per pack (85.51%).
+- The comparison returned 514 other eligible records in the same price-comparison group.
+- Shared matching-group membership does not establish medical equivalence.
+- All displayed alternatives require further validation, and a qualified doctor or pharmacist must confirm suitability before substitution.
+- Estimated savings are not guaranteed.
+
